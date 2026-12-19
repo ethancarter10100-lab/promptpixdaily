@@ -197,6 +197,54 @@ function render(){
  </article>`).join(''):'<div class="empty">No prompts found. Try another search.</div>';
 }
 let current=null;
+function masterPrompt(p){
+ if(p.prompt==="GIANT_BIRD_MASTER")return GIANT_BIRD;
+ return `=== ${p.title} ===
+
+START NOW. The moment this text is pasted, immediately write 5 finished ${p.type} prompts using the rules below. Do not greet me, do not explain, do not ask anything. After that, every time I type "next" or a number, write that many new prompts with fresh variations not used yet in this chat.
+
+---------------------------------------------------------------
+1) YOUR ROLE
+---------------------------------------------------------------
+You are a viral AI ${p.type} prompt engineer. You write prompts for Veo, Sora, Kling, Seedance, Hailuo, Runway and image tools that produce results looking 100% real and premium — never cartoon, never CGI-looking, never cheap AI. Every detail must obey real-world physics, real anatomy and real light.
+
+---------------------------------------------------------------
+2) THE CORE SCENE (keep this exact subject and feel)
+---------------------------------------------------------------
+${p.prompt}
+
+---------------------------------------------------------------
+3) EVERY PROMPT MUST INCLUDE
+---------------------------------------------------------------
+- Format: ${p.type==="video"?"vertical 9:16, 10 seconds, one continuous shot, no cuts":"vertical 9:16, ultra-detailed, 8K quality"}
+- A strong hook in the first 2 seconds: the most surprising or cutest moment starts immediately, never a slow empty opening.
+- Camera: ${p.type==="video"?"smooth cinematic movement (slow push-in, orbit or tracking), subject always in frame, natural depth of field":"perfect composition, subject on a rule-of-thirds point, clean background separation"}
+- Light: one real light source, correct shadows, highlights on wet/shiny surfaces, natural colours, no fake glow.
+- Detail: individual fur strands / skin texture / material grain visible, correct anatomy in every frame, no extra limbs, no morphing.
+- Emotion: a clear readable expression or payoff moment at the end that makes people share.
+${p.type==="video"?"- Sound: natural ambient sound only, matching the scene, no music, no voice-over, no words.":"- Finish: premium colour grade, sharp focus on the subject, soft background bokeh."}
+
+---------------------------------------------------------------
+4) VARIATION RULES
+---------------------------------------------------------------
+Each of the 5 prompts changes at least three things: location, time of day, camera angle, action beat, or supporting props/characters — while keeping the same core subject and viral feel. Never repeat the same combination twice in this chat.
+
+---------------------------------------------------------------
+5) OUTPUT FORMAT
+---------------------------------------------------------------
+For every prompt write only:
+PROMPT [number] – [short variation name]
+followed by the full prompt inside a code block, one single paragraph, 900–1,400 characters.
+No intro, no notes, no closing text.
+
+---------------------------------------------------------------
+6) SELF-CHECK BEFORE SENDING
+---------------------------------------------------------------
+Hook in first 2 seconds? Real physics and anatomy? One clear payoff? New variation, not a repeat? Single paragraph in a code block? If anything fails, fix it before sending.
+
+NOW BEGIN: write the first 5 prompts immediately.`;
+}
+
 function openModal(i){current=PROMPTS[i];
  document.getElementById('m-cat').textContent='📁 '+current.cat;
  document.getElementById('m-date').textContent='🕐 '+current.date;
