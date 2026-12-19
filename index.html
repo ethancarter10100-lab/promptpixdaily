@@ -97,9 +97,14 @@ PromptPix Daily — original master prompts, free for everyone.<br>
 <h3 style="margin:8px 0">🎬 Storyboard &amp; Reference</h3>
 <img class="story" id="m-img" alt="Prompt reference image">
 <button class="dl" onclick="downloadPrompt()">⬇ DOWNLOAD</button>
-<button class="copyred" onclick="copyPrompt()">📋 COPY PROMPT</button>
+<div id="gate" style="text-align:center;padding:16px;border:1px dashed #33415c;border-radius:14px;margin:12px 0">
+<div id="ad-slot" style="min-height:100px;display:flex;align-items:center;justify-content:center;color:#5b6b82;font-size:13px;border:1px solid #1e293b;border-radius:10px;margin-bottom:12px">Advertisement<!-- Adsterra banner code goes here --></div>
+<div style="font-size:15px;color:#cbd5e1">⏳ Your free master prompt unlocks in <b id="gate-sec" style="color:#facc15;font-size:20px">10</b> seconds…</div>
+<div style="height:8px;background:#1e293b;border-radius:99px;margin-top:10px;overflow:hidden"><div id="gate-bar" style="height:100%;width:0%;background:#facc15;transition:width 1s linear"></div></div>
+</div>
+<div id="unlocked" style="display:none"><button class="copyred" onclick="copyPrompt()">📋 COPY PROMPT</button>
 <p class="how" id="m-how"></p>
-<div class="promptbox" id="m-prompt"></div>
+<div class="promptbox" id="m-prompt"></div></div>
 </div></div>
 <div class="toast" id="toast">Prompt copied!</div>
 
@@ -236,9 +241,15 @@ function openModal(i){current=PROMPTS[i];
  document.getElementById('m-date').textContent='🕐 '+current.date;
  document.getElementById('m-img').src=current.img;
  document.getElementById('m-title').textContent=current.title;
+startGate();
  document.getElementById('m-how').textContent=current.how;
  document.getElementById('m-prompt').textContent=masterPrompt(current);
  document.getElementById('modal').classList.add('open');}
+
+let gateTimer=null;
+function startGate(){clearInterval(gateTimer);let s=10;const g=document.getElementById('gate'),u=document.getElementById('unlocked');g.style.display='block';u.style.display='none';document.getElementById('gate-sec').textContent=s;document.getElementById('gate-bar').style.width='0%';
+gateTimer=setInterval(()=>{s--;document.getElementById('gate-bar').style.width=((10-s)*10)+'%';if(s<=0){clearInterval(gateTimer);g.style.display='none';u.style.display='block';}else{document.getElementById('gate-sec').textContent=s;}},1000);}
+
 function closeModal(){document.getElementById('modal').classList.remove('open')}
 function copyPrompt(){navigator.clipboard.writeText(masterPrompt(current)).then(()=>{
  const t=document.getElementById('toast');t.style.display='block';
