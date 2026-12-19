@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PromptPix Daily — Free AI Video & Photo Master Prompts</title>
+<meta name="description" content="Free master prompts for viral AI videos and photos. Copy, paste into your AI tool, and create. New prompts daily.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#0b0f17;color:#e8ecf3}
+header{position:sticky;top:0;z-index:20;background:rgba(11,15,23,.92);backdrop-filter:blur(8px);border-bottom:1px solid #1c2433}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;gap:18px;padding:12px 16px}
+.logo{font-size:21px;font-weight:800;color:#fff;text-decoration:none}
+.logo span{color:#22c55e}
+.nav a{color:#c7d0de;text-decoration:none;font-size:15px}
+.nav a:hover{color:#fff}
+.search{margin-left:auto;flex:0 1 300px}
+.search input{width:100%;padding:9px 14px;border-radius:999px;border:1px solid #2a3448;background:#121826;color:#fff;font-size:14px;outline:none}
+.hero{max-width:1180px;margin:auto;padding:34px 16px 8px;text-align:center}
+.hero h1{font-size:clamp(26px,5vw,42px);line-height:1.15}
+.hero h1 span{color:#22c55e}
+.hero p{color:#9aa7ba;margin-top:10px;font-size:16px}
+.tabs{max-width:1180px;margin:auto;padding:20px 16px 4px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tab{padding:9px 18px;border-radius:999px;border:1px solid #2a3448;background:#121826;color:#dbe3ef;cursor:pointer;font-size:14px;font-weight:600}
+.tab.active{background:#22c55e;border-color:#22c55e;color:#04120a}
+.cats{max-width:1180px;margin:auto;padding:14px 16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.cat{padding:7px 13px;border-radius:999px;border:1px solid #232c3f;background:transparent;color:#aeb9ca;cursor:pointer;font-size:13px}
+.cat.active{background:#1d2a1f;border-color:#22c55e;color:#7ee2a8}
+.count{max-width:1180px;margin:auto;padding:2px 16px;color:#8b97ab;font-size:14px}
+.grid{max-width:1180px;margin:auto;padding:14px 16px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:#121826;border:1px solid #1e2739;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:128px;display:flex;align-items:center;justify-content:center;font-size:54px;position:relative}
+.badge{position:absolute;top:10px;left:10px;background:#22c55e;color:#04120a;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.5px}
+.body{padding:13px 14px 14px;display:flex;flex-direction:column;gap:7px;flex:1}
+.kicker{font-size:11px;font-weight:700;letter-spacing:1px;color:#7ee2a8;text-transform:uppercase}
+.card h3{font-size:15px;line-height:1.35;color:#fff}
+.desc{font-size:13px;color:#93a1b5;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.btn{margin-top:auto;display:block;text-align:center;background:#22c55e;color:#04120a;font-weight:800;padding:11px;border:none;border-radius:10px;cursor:pointer;font-size:14px;width:100%}
+.btn:active{transform:scale(.98)}
+.empty{grid-column:1/-1;text-align:center;color:#8b97ab;padding:50px 0}
+footer{border-top:1px solid #1c2433;padding:26px 16px;text-align:center;color:#7d8a9f;font-size:13px;line-height:1.7}
+.modal{position:fixed;inset:0;background:rgba(4,7,12,.8);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.open{display:flex}
+.sheet{background:#121826;width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:22px 20px 28px}
+@media(min-width:700px){.modal{align-items:center}.sheet{border-radius:20px}}
+.sheet h2{font-size:20px;line-height:1.3;margin:6px 0 10px}
+.sheet .how{color:#9aa7ba;font-size:14px;line-height:1.6;margin-bottom:14px}
+.promptbox{background:#0b0f17;border:1px solid #232c3f;border-radius:12px;padding:16px;font-size:14px;line-height:1.65;white-space:pre-wrap;color:#dbe3ef;max-height:46vh;overflow:auto}
+.row{display:flex;gap:10px;margin-top:16px}
+.copy{flex:1;background:#22c55e;color:#04120a;font-weight:800;padding:13px;border:none;border-radius:10px;cursor:pointer;font-size:15px}
+.close{background:#1c2433;color:#dbe3ef;padding:13px 20px;border:none;border-radius:10px;cursor:pointer;font-size:15px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#22c55e;color:#04120a;font-weight:700;padding:11px 20px;border-radius:999px;display:none;z-index:60}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="logo" href="#">Prompt<span>Pix</span> Daily</a>
+<a href="#browse">Browse</a><a href="#browse" onclick="setTab('free')">Free</a>
+<div class="search"><input id="q" type="search" placeholder="Search prompts..." oninput="render()"></div>
+</div></header>
+
+<section class="hero">
+<h1>Free AI Master Prompts<br>for <span>Viral Videos & Photos</span></h1>
+<p>Copy a prompt, paste it into your AI video or image tool, and create. New prompts added daily — everything free.</p>
+</section>
+
+<div class="tabs" id="browse">
+<button class="tab active" data-tab="all" onclick="setTab('all')">All Prompts</button>
+<button class="tab" data-tab="free" onclick="setTab('free')">🎁 Free</button>
+<button class="tab" data-tab="video" onclick="setTab('video')">🎬 Video</button>
+<button class="tab" data-tab="photo" onclick="setTab('photo')">📸 Photo</button>
+</div>
+<div class="cats" id="cats"></div>
+<div class="count" id="count"></div>
+<main class="grid" id="grid"></main>
+
+<footer>
+PromptPix Daily — original master prompts, free for everyone.<br>
+© <span id="yr"></span> PromptPix Daily. Created by Sumit Gurung.
+</footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+<div class="sheet">
+<div class="kicker" id="m-cat"></div>
+<h2 id="m-title"></h2>
+<p class="how" id="m-how"></p>
+<div class="promptbox" id="m-prompt"></div>
+<div class="row">
+<button class="copy" onclick="copyPrompt()">📋 Copy Full Prompt</button>
+<button class="close" onclick="closeModal()">Close</button>
+</div>
+</div></div>
+<div class="toast" id="toast">Prompt copied!</div>
+
+<script>
+const PROMPTS=[
+{cat:"Animal & Pets",type:"video",icon:"🦁",g:"linear-gradient(135deg,#f59e0b,#b45309)",title:"ROYAL LION BILLIONAIRE — LUXURY MANSION LIFE ENGINE",desc:"A majestic white lion in a gold-embroidered suit living a billionaire life: mansion, supercars, money rain.",how:"Paste into a video generator. Vertical 9:16, 10 seconds. Generate 3–4 clips and join them for a full story.",prompt:`Create a photorealistic vertical 9:16 video, 10 seconds, cinematic 4K look. A majestic white lion with a huge pale mane stands upright like a human billionaire in front of a cream marble mansion with a black-and-gold sign. He wears an ivory suit with gold embroidery, a chunky gold chain with a lion pendant, and a small gold crown. Camera slowly pushes in from a low angle. He adjusts his cuff, looks at the camera with calm pride, then snaps his fingers and hundred-dollar bills rain down around him. Gold supercars are parked on the stone driveway, fountain spraying behind him, trimmed green hedges, bright sunny day, ultra-detailed fur, realistic lighting, no cartoon style, no text, no watermark.`},
+{cat:"Animal & Pets",type:"video",icon:"🐱",g:"linear-gradient(135deg,#ec4899,#9d174d)",title:"TINY CAT CHEF — FUNNY KITCHEN COOKING ENGINE",desc:"A tiny kitten in a chef hat cooking a giant burger, funny reactions, perfect for Shorts and Reels.",how:"Vertical 9:16, 10 seconds. Add funny background music in your editor.",prompt:`Photorealistic vertical 9:16 video, 10 seconds. A tiny orange kitten wearing a white chef hat and apron stands on a kitchen counter cooking a burger bigger than itself. It flips the patty with a spatula, cheese melts and stretches in slow motion, steam rises. The kitten tastes the sauce, eyes go wide with joy, then it proudly presents the finished burger to the camera. Bright warm kitchen light, shallow depth of field, ultra-detailed fur, funny and cute mood, realistic, no cartoon, no text.`},
+{cat:"Animal & Pets",type:"video",icon:"🐶",g:"linear-gradient(135deg,#38bdf8,#0369a1)",title:"DOG LIFEGUARD RESCUE — BEACH HERO ENGINE",desc:"A golden retriever lifeguard dives in and rescues a drowning teddy bear. Emotional and shareable.",how:"Vertical 9:16, 10 seconds. Works great with emotional piano music.",prompt:`Photorealistic vertical 9:16 video, 10 seconds, cinematic. On a sunny beach, a golden retriever wearing a red lifeguard vest spots a small teddy bear floating in the waves. The dog sprints across the sand in slow motion, dives into the turquoise water, swims strongly, grabs the teddy gently in its mouth, and carries it back to shore. It shakes off water, places the teddy down, and looks at the camera like a hero. Golden sunlight, sparkling water droplets, ultra-detailed wet fur, realistic, no text.`},
+{cat:"Fantasy & Sci-Fi",type:"video",icon:"🐉",g:"linear-gradient(135deg,#8b5cf6,#4c1d95)",title:"BABY DRAGON FIRST FLIGHT — MAGICAL SKY ENGINE",desc:"A baby dragon learns to fly above glowing clouds at sunset. Pure wonder in 10 seconds.",how:"Vertical 9:16, 10 seconds. Best with dreamy orchestral music.",prompt:`Photorealistic fantasy vertical 9:16 video, 10 seconds. A cute baby dragon with iridescent teal scales stands at the edge of a floating island above pink sunset clouds. It spreads its small wings, hesitates, then leaps. For a moment it falls, then catches the wind and soars upward, laughing with joy, sparkles trailing from its wingtips. Camera follows from the side, then circles in front of its happy face. Cinematic light, volumetric clouds, ultra-detailed scales, magical mood, no text.`},
+{cat:"Fantasy & Sci-Fi",type:"photo",icon:"🏰",g:"linear-gradient(135deg,#6366f1,#312e81)",title:"FLOATING CASTLE ABOVE CLOUDS — DREAM PHOTO ENGINE",desc:"A majestic castle on a floating island with waterfalls falling into the sky. Wallpaper-quality photo.",how:"Paste into an image generator. Vertical 9:16 for phone wallpaper.",prompt:`Ultra-detailed photorealistic fantasy photograph, vertical 9:16. A majestic white marble castle with gold domes sits on a floating island high above a sea of clouds at golden hour. Waterfalls pour from the island edges and dissolve into mist. Small airships with glowing lanterns drift nearby. Warm sunlight, god rays through clouds, birds in the distance, cinematic composition, 8K detail, no text, no watermark.`},
+{cat:"Nature & Wildlife",type:"video",icon:"🦅",g:"linear-gradient(135deg,#14b8a6,#115e59)",title:"EAGLE POV MOUNTAIN FLIGHT — EXTREME FLYING ENGINE",desc:"First-person eagle flight diving through a canyon and skimming a river. Adrenaline in every frame.",how:"Vertical 9:16, 10 seconds. Add wind sound effects for realism.",prompt:`Photorealistic vertical 9:16 video, 10 seconds, first-person POV of an eagle in flight. Massive wings enter the frame edges as the eagle dives into a red-rock canyon, banking hard left and right between stone walls, then levels out skimming inches above a turquoise river, spray flying. It climbs steeply toward the sun and screeches. Motion blur on canyon walls, crystal-clear center, extreme sense of speed, cinematic, no text.`},
+{cat:"Nature & Wildlife",type:"video",icon:"🐢",g:"linear-gradient(135deg,#22c55e,#166534)",title:"SEA TURTLE AND BABY — OCEAN REUNION ENGINE",desc:"A mother sea turtle guides her baby to the ocean at sunrise. Emotional, wholesome, highly shareable.",how:"Vertical 9:16, 10 seconds. Emotional music makes this viral.",prompt:`Photorealistic vertical 9:16 video, 10 seconds, cinematic. At sunrise on a quiet beach, a tiny baby sea turtle crawls out of the sand and struggles toward the ocean. A huge mother turtle emerges from gentle waves, waits, then slowly guides the baby into the water. They swim together into golden light as small waves sparkle. Soft emotional mood, detailed wet sand and shells, realistic water, no text.`},
+{cat:"Comedy & Entertainment",type:"video",icon:"🐵",g:"linear-gradient(135deg,#f97316,#9a3412)",title:"MONKEY BARBER SHOP — FUNNY HAIRCUT ENGINE",desc:"A monkey barber gives a lion a ridiculous haircut and both react. Instant comedy hook.",how:"Vertical 9:16, 10 seconds. The reveal at the end is the payoff — keep it.",prompt:`Photorealistic vertical 9:16 comedy video, 10 seconds. Inside a tiny barber shop, a monkey in a barber apron gives a proud lion a haircut, snipping fast with scissors, hair flying everywhere. The monkey spins the chair around for the reveal: the lion now has a tiny mohawk. The lion stares in the mirror in shock, then roars with laughter, and the monkey falls over laughing too. Bright shop light, detailed fur, funny expressions, realistic, no text.`},
+{cat:"Comedy & Entertainment",type:"video",icon:"🐧",g:"linear-gradient(135deg,#60a5fa,#1e3a8a)",title:"PENGUIN ICE SLIDE RACE — FUNNY WINTER ENGINE",desc:"Baby penguins race down an ice slide, one spins out of control. Cute chaos.",how:"Vertical 9:16, 10 seconds. Fast cuts and cartoon sound effects boost shares.",prompt:`Photorealistic vertical 9:16 video, 10 seconds. Three baby penguins line up at the top of a shiny ice slide in Antarctica, wearing tiny colored scarves. They launch together, sliding fast on their bellies, snow spraying. One penguin spins in circles, another flies off a small jump and lands in soft snow, popping its head out dizzy. The winner slides across the finish and celebrates with flippers up. Bright sunny snow, detailed feathers, funny and cute, realistic, no text.`},
+{cat:"ASMR & Satisfying",type:"video",icon:"🍯",g:"linear-gradient(135deg,#eab308,#854d0e)",title:"HONEYCOMB CUTTING ASMR — SATISFYING ENGINE",desc:"A knife slowly cuts golden honeycomb, honey dripping in macro detail. Pure satisfying loop.",how:"Vertical 9:16, 10 seconds. Keep original sound or add soft ASMR audio.",prompt:`Photorealistic vertical 9:16 macro video, 10 seconds, ASMR style. Extreme close-up of a sharp knife slowly slicing through a golden honeycomb on a wooden board. Thick honey stretches and drips in slow motion, light glowing through the amber cells. A spoon lifts a piece, honey strings pulling long and glossy. Warm soft light, shallow depth of field, every detail sharp, deeply satisfying, no hands with rings, no text.`},
+{cat:"ASMR & Satisfying",type:"video",icon:"🧊",g:"linear-gradient(135deg,#67e8f9,#155e75)",title:"CRYSTAL ICE CARVING — SATISFYING SCULPTURE ENGINE",desc:"Clear ice block carved into a glowing swan, chips flying in slow motion.",how:"Vertical 9:16, 10 seconds. Loop it for watch-time.",prompt:`Photorealistic vertical 9:16 video, 10 seconds. A crystal-clear block of ice on a dark table is carved with a chisel in slow motion, sparkling chips flying. The shape of a swan emerges, wings detailed, light refracting rainbow colors through the ice. Final shot: the finished glowing ice swan with mist rolling around its base, blue backlight. Macro detail, satisfying carving motion, cinematic, no text.`},
+{cat:"Food & Cooking",type:"video",icon:"🍔",g:"linear-gradient(135deg,#ef4444,#7f1d1d)",title:"GIANT CHEESE PULL BURGER — FOOD VIRAL ENGINE",desc:"The ultimate cheese pull in slow motion. Food pages repost this style daily.",how:"Vertical 9:16, 10 seconds. Sizzling sound sells it.",prompt:`Photorealistic vertical 9:16 food video, 10 seconds, macro. A giant double cheeseburger on a wooden board is slowly pulled apart in slow motion, melted cheese stretching into long glossy strings, steam rising, sauce dripping. Sesame bun glistens, lettuce and tomato fresh and bright. Dark moody background, warm spotlight, every texture ultra-detailed, mouth-watering, advertising quality, no text.`},
+{cat:"Food & Cooking",type:"photo",icon:"🍜",g:"linear-gradient(135deg,#fb923c,#7c2d12)",title:"STEAMING RAMEN BOWL — RESTAURANT PHOTO ENGINE",desc:"A perfect ramen bowl shot like a high-end restaurant ad. Great for food pages.",how:"Image generator, vertical 9:16 or square 1:1.",prompt:`Professional food photography, vertical 9:16. A steaming bowl of ramen with rich golden broth, perfectly swirled noodles lifted by chopsticks, soft egg with jammy yolk, slices of chashu pork, green onions and chili oil droplets glistening. Dark wooden table, soft window light, steam curling in the light, shallow depth of field, advertising quality, ultra-detailed, no text.`},
+{cat:"Kids & Family",type:"video",icon:"🦄",g:"linear-gradient(135deg,#f472b6,#831843)",title:"BABY UNICORN RAINBOW RIDE — KIDS MAGIC ENGINE",desc:"A baby unicorn gallops over a rainbow leaving sparkles. Kids watch this on loop.",how:"Vertical 9:16, 10 seconds. Bright colors = high retention for kids.",prompt:`Photorealistic vertical 9:16 video, 10 seconds, magical kids style. A baby white unicorn with a rainbow mane gallops across fluffy clouds, then leaps onto a glowing rainbow bridge, sparkles and tiny stars trailing behind. It slides down the rainbow laughing, lands in a field of flowers, and shakes its mane as butterflies burst into the air. Bright saturated colors, soft sunlight, ultra-detailed, joyful, no text.`},
+{cat:"Kids & Family",type:"video",icon:"🐘",g:"linear-gradient(135deg,#a78bfa,#5b21b6)",title:"BABY ELEPHANT BUBBLE BATH — CUTE KIDS ENGINE",desc:"A baby elephant splashing in a bubble bath, blowing bubbles with its trunk.",how:"Vertical 9:16, 10 seconds. Cute sounds in editing help a lot.",prompt:`Photorealistic vertical 9:16 video, 10 seconds. A baby elephant sits in a giant outdoor bubble bath tub in a sunny garden, covered in foam. It sucks water into its trunk and sprays a fountain over its head, then blows a huge soap bubble that floats toward the camera and pops. Rubber ducks bob around it. Bright cheerful light, detailed wet skin and bubbles, cute and funny, realistic, no text.`},
+{cat:"Sports & Action",type:"video",icon:"⚽",g:"linear-gradient(135deg,#34d399,#065f46)",title:"IMPOSSIBLE BICYCLE KICK — STADIUM VIRAL ENGINE",desc:"A last-second bicycle kick goal in a packed stadium, slow-motion net ripple.",how:"Vertical 9:16, 10 seconds. Crowd roar audio makes it feel real.",prompt:`Photorealistic vertical 9:16 sports video, 10 seconds, cinematic slow motion. In a packed floodlit stadium at night, a football player leaps backward and strikes an impossible bicycle kick. The ball rockets past the diving goalkeeper into the top corner, net rippling. Confetti falls, crowd erupts, player slides on knees celebrating with arms wide. Grass particles in the air, dramatic stadium light, ultra-detailed, broadcast quality, no text, no logos.`},
+{cat:"Sports & Action",type:"video",icon:"🏎️",g:"linear-gradient(135deg,#f43f5e,#881337)",title:"GOLD SUPERCAR DRIFT — LUXURY SPEED ENGINE",desc:"A gold supercar drifts through a neon city street at night, sparks and smoke.",how:"Vertical 9:16, 10 seconds. Engine sound + beat drop editing.",prompt:`Photorealistic vertical 9:16 video, 10 seconds, cinematic. A metallic gold supercar drifts around a neon-lit city corner at night, tires smoking, sparks flying, reflections streaking across wet asphalt. Camera tracks low beside the car, then swings to the front as headlights flare. Rain droplets in the air, city bokeh behind, ultra-detailed paint and wheels, high-energy luxury mood, no text, no logos.`},
+{cat:"Emotional & Inspirational",type:"video",icon:"👴",g:"linear-gradient(135deg,#fbbf24,#92400e)",title:"OLD MAN AND HIS DOG — EMOTIONAL STORY ENGINE",desc:"An old man shares his last bread with his loyal dog, then a stranger helps them. Tears guaranteed.",how:"Vertical 9:16, 10 seconds. Soft piano music. This format gets millions of shares.",prompt:`Photorealistic vertical 9:16 emotional video, 10 seconds, cinematic. An elderly man with a white beard sits on a park bench at golden hour, breaking his only piece of bread in half and giving the bigger half to his old loyal dog. The dog rests its head on his knee. A young stranger quietly places a bag of groceries beside them and walks away. The old man looks up with tears and a grateful smile. Warm sunset light, detailed faces and fur, heartfelt, realistic, no text.`},
+{cat:"Historical & Nostalgia",type:"video",icon:"🚂",g:"linear-gradient(135deg,#d97706,#451a03)",title:"STEAM TRAIN MOUNTAIN JOURNEY — NOSTALGIA ENGINE",desc:"A vintage steam train crossing a high bridge above clouds at sunrise.",how:"Vertical 9:16, 10 seconds. Nostalgia pages love this.",prompt:`Photorealistic vertical 9:16 video, 10 seconds, cinematic. A vintage black steam locomotive with brass details crosses a high steel bridge above a sea of clouds at sunrise, white steam billowing and glowing gold in the light. Camera flies alongside, then pulls back to reveal endless mountain peaks. Warm nostalgic color grade, detailed metal and steam, epic scale, no text.`},
+{cat:"Art & Animation",type:"photo",icon:"🎨",g:"linear-gradient(135deg,#2dd4bf,#134e4a)",title:"3D PIXAR-STYLE LION CUB — CHARACTER PHOTO ENGINE",desc:"An adorable 3D animated lion cub character, perfect profile picture or poster.",how:"Image generator, square 1:1 or vertical 9:16.",prompt:`High-quality 3D animated character render, vertical 9:16, Pixar style. An adorable baby lion cub with big amber eyes, fluffy cream mane, wearing a tiny red jacket and gold chain, standing proudly with paws on hips, big confident smile. Soft studio lighting, smooth subsurface-scattering fur, clean pastel background with soft bokeh, ultra-detailed, cute and charismatic, no text.`},
+{cat:"DIY & Crafts",type:"video",icon:"🪵",g:"linear-gradient(135deg,#b45309,#451a03)",title:"WOODEN MINI HOUSE BUILD — SATISFYING DIY ENGINE",desc:"Hands build a tiny glowing wooden house piece by piece in fast satisfying cuts.",how:"Vertical 9:16, 10 seconds. Fast-cut editing style works best.",prompt:`Photorealistic vertical 9:16 DIY video, 10 seconds, top-down view. Skilled hands assemble a miniature wooden house on a workbench in fast satisfying cuts: walls click into place, tiny roof tiles laid one by one, miniature windows fitted, a small chimney added. Final shot: the finished tiny house glowing warmly from inside at dusk, miniature garden and fence around it. Warm workshop light, macro detail, satisfying, no text.`}
+];
+let tab='all',cat='All';
+const catsEl=document.getElementById('cats');
+const allCats=['All',...new Set(PROMPTS.map(p=>p.cat))];
+catsEl.innerHTML=allCats.map(c=>`<button class="cat${c==='All'?' active':''}" onclick="setCat('${c.replace(/'/g,"\\'")}')">${c}</button>`).join('');
+function setTab(t){tab=t;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));render()}
+function setCat(c){cat=c;document.querySelectorAll('.cat').forEach(b=>b.classList.toggle('active',b.textContent===c));render()}
+function render(){
+ const q=document.getElementById('q').value.toLowerCase();
+ const list=PROMPTS.filter(p=>(tab==='all'||tab==='free'||p.type===tab)&&(cat==='All'||p.cat===cat)&&(p.title+' '+p.cat+' '+p.desc).toLowerCase().includes(q));
+ document.getElementById('count').textContent=list.length+' free prompts';
+ document.getElementById('grid').innerHTML=list.length?list.map(p=>`
+ <article class="card">
+  <div class="thumb" style="background:${p.g}"><span class="badge">FREE</span>${p.icon}</div>
+  <div class="body"><div class="kicker">${p.cat} · ${p.type}</div>
+  <h3>${p.title}</h3><p class="desc">${p.desc}</p>
+  <button class="btn" onclick="openModal(${PROMPTS.indexOf(p)})">Get Free Prompt</button></div>
+ </article>`).join(''):'<div class="empty">No prompts found. Try another search.</div>';
+}
+let current=null;
+function openModal(i){current=PROMPTS[i];
+ document.getElementById('m-cat').textContent=current.cat+' · '+current.type+' · FREE';
+ document.getElementById('m-title').textContent=current.title;
+ document.getElementById('m-how').textContent=current.how;
+ document.getElementById('m-prompt').textContent=current.prompt;
+ document.getElementById('modal').classList.add('open');}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function copyPrompt(){navigator.clipboard.writeText(current.prompt).then(()=>{
+ const t=document.getElementById('toast');t.style.display='block';
+ setTimeout(()=>t.style.display='none',1800);});}
+document.getElementById('yr').textContent=new Date().getFullYear();
+render();
+</script>
+</body>
+</html>
