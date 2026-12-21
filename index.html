@@ -61,7 +61,7 @@ footer{border-top:1px solid #1c2433;padding:26px 16px;text-align:center;color:#7
 .copyred{width:100%;background:#e50914;color:#fff;font-weight:800;padding:15px;border:none;border-radius:999px;cursor:pointer;font-size:16px;letter-spacing:.5px;margin-bottom:14px}
 .back{background:#1c2433;color:#dbe3ef;border:none;padding:9px 16px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:600}
 .trip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;height:230px}.trip div{position:relative;overflow:hidden}.trip img{width:100%;height:100%;object-fit:cover;display:block}.views{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.75);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px}
-</style>
+body{background:#000}header{background:rgba(0,0,0,.94);border-bottom:1px solid #33060a}.logo span,.hero h1 span,.kicker{color:#e50914}.tab.active{background:#e50914;border-color:#e50914;color:#fff}.cat.active{background:#2a0505;border-color:#e50914;color:#ffb3b8}.tab,.search input{background:#161616;border-color:#331014}.cat{border-color:#2b0a0d}.card{background:#111;border-color:#2b0a0d}.sheet{background:#111}.promptbox{background:#000;border-color:#331014}.chip.free{background:#2a0505;color:#e50914}.toast{background:#e50914;color:#fff}footer{border-top-color:#33060a}.hero{padding:16px 16px 2px}.hero h1{font-size:clamp(22px,4vw,32px)}.hero p{font-size:14px;margin-top:6px}.tabs{padding:12px 16px 2px}.cats{padding:10px 16px}.grid{gap:12px;padding:10px 16px 28px;grid-template-columns:repeat(auto-fill,minmax(165px,1fr))}.thumb,.trip{height:140px}.body{padding:10px 12px 12px;gap:5px}.card h3{font-size:14px}.desc{font-size:12.5px}.btn{text-transform:uppercase;letter-spacing:.5px}.bottom-ad{max-width:1180px;margin:0 auto;padding:8px 16px 22px;text-align:center}.bottom-ad .ad-label{font-size:11px;letter-spacing:1px;color:#8b97ab;text-transform:uppercase;margin-bottom:6px}.bottom-ad .ad-box{display:flex;justify-content:center;min-height:250px}</style>
 </head>
 <body>
 <header><div class="nav">
@@ -85,7 +85,7 @@ footer{border-top:1px solid #1c2433;padding:26px 16px;text-align:center;color:#7
 <div class="count" id="count"></div>
 <main class="grid" id="grid"></main>
 
-<footer>
+<div class="bottom-ad"><div class="ad-label">Advertisement</div><div class="ad-box"><script type="text/javascript">atOptions={'key':'03e727a355fa2b38c7f7350610ae1f70','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync="false" type="text/javascript" src="https://bicea.org/22/03e727a355fa2b38c7f7350610ae1f70"></script></div></div><footer>
 PromptPix Daily — original master prompts, free for everyone.<br>
 © <span id="yr"></span> PromptPix Daily. Created by Sumit Gurung.
 </footer>
@@ -99,7 +99,7 @@ PromptPix Daily — original master prompts, free for everyone.<br>
 <img class="story" id="m-img" alt="Prompt reference image">
 <button class="dl" onclick="downloadPrompt()">⬇ DOWNLOAD</button>
 <div id="gate" style="text-align:center;padding:16px;border:1px dashed #33415c;border-radius:14px;margin:12px 0">
-<div id="ad-slot" style="min-height:100px;display:flex;align-items:center;justify-content:center;color:#5b6b82;font-size:13px;border:1px solid #1e293b;border-radius:10px;margin-bottom:12px">Advertisement<!-- Adsterra banner code goes here --></div>
+<div id="ad-slot" style="min-height:100px;display:flex;align-items:center;justify-content:center;color:#5b6b82;font-size:13px;border:1px solid #1e293b;border-radius:10px;margin-bottom:12px">Advertisement<script type="text/javascript">atOptions={'key':'03e727a355fa2b38c7f7350610ae1f70','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync="false" type="text/javascript" src="https://bicea.org/22/03e727a355fa2b38c7f7350610ae1f70"></script></div>
 <div style="font-size:15px;color:#cbd5e1">⏳ Your free master prompt unlocks in <b id="gate-sec" style="color:#facc15;font-size:20px">10</b> seconds…</div>
 <div style="height:8px;background:#1e293b;border-radius:99px;margin-top:10px;overflow:hidden"><div id="gate-bar" style="height:100%;width:0%;background:#facc15;transition:width 1s linear"></div></div>
 </div>
@@ -193,7 +193,7 @@ function render(){
   <div class="thumb"><span class="badge">FREE</span><div class="trip">${trip(p)}</div></div>
   <div class="body"><div class="kicker">${p.cat} · ${p.type}</div>
   <h3>${p.title}</h3><p class="desc">${p.desc}</p>
-  <button class="btn" onclick="openModal(${PROMPTS.indexOf(p)})">Get Free Prompt</button></div>
+  <button class="btn" onclick="openModal(${PROMPTS.indexOf(p)})">GET FREE PROMPT</button></div>
  </article>`).join(''):'<div class="empty">No prompts found. Try another search.</div>';
 }
 let current=null;
