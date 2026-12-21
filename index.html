@@ -85,7 +85,7 @@ body{background:#000}header{background:rgba(0,0,0,.94);border-bottom:1px solid #
 <div class="count" id="count"></div>
 <main class="grid" id="grid"></main>
 
-<div class="bottom-ad"><div class="ad-label">Advertisement</div><div class="ad-box"><script type="text/javascript">atOptions={'key':'bda1de0ccf0ae2dccb8ac6c5cc40ed67','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync="false" type="text/javascript" src="https://bauval.org/22/bda1de0ccf0ae2dccb8ac6c5cc40ed67"></script></div></div><footer>
+<div class="bottom-ad"><div class="ad-label">Advertisement</div><div class="ad-box"><script type="text/javascript">atOptions={'key':'4d8e8315c77f49a60358ede72e29d608','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync="false" type="text/javascript" src="https://bauval.org/22/4d8e8315c77f49a60358ede72e29d608"></script></div></div><footer>
 PromptPix Daily — original master prompts, free for everyone.<br>
 © <span id="yr"></span> PromptPix Daily. Created by Sumit Gurung.
 </footer>
@@ -99,7 +99,7 @@ PromptPix Daily — original master prompts, free for everyone.<br>
 <img class="story" id="m-img" alt="Prompt reference image">
 <button class="dl" onclick="downloadPrompt()">⬇ DOWNLOAD</button>
 <div id="gate" style="text-align:center;padding:16px;border:1px dashed #33415c;border-radius:14px;margin:12px 0">
-<div id="ad-slot" style="min-height:100px;display:flex;align-items:center;justify-content:center;color:#5b6b82;font-size:13px;border:1px solid #1e293b;border-radius:10px;margin-bottom:12px">Advertisement<script type="text/javascript">atOptions={'key':'bda1de0ccf0ae2dccb8ac6c5cc40ed67','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync="false" type="text/javascript" src="https://bauval.org/22/bda1de0ccf0ae2dccb8ac6c5cc40ed67"></script></div>
+<div id="ad-slot" style="min-height:100px;display:flex;align-items:center;justify-content:center;color:#5b6b82;font-size:13px;border:1px solid #1e293b;border-radius:10px;margin-bottom:12px">Advertisement<div id="modal-ad" style="width:300px;height:250px;margin:6px auto"></div></div>
 <div style="font-size:15px;color:#cbd5e1">⏳ Your free master prompt unlocks in <b id="gate-sec" style="color:#facc15;font-size:20px">10</b> seconds…</div>
 <div style="height:8px;background:#1e293b;border-radius:99px;margin-top:10px;overflow:hidden"><div id="gate-bar" style="height:100%;width:0%;background:#facc15;transition:width 1s linear"></div></div>
 </div>
@@ -269,5 +269,5 @@ function downloadPrompt(){const blob=new Blob([masterPrompt(current)],{type:'tex
 document.getElementById('yr').textContent=new Date().getFullYear();
 render();
 </script>
-</body>
+<script>function loadModalAd(){var c=document.getElementById('modal-ad');if(!c)return;c.innerHTML='';var f=document.createElement('iframe');f.width=300;f.height=250;f.scrolling='no';f.style.border='0';f.srcdoc='<!DOCTYPE html><html><body style="margin:0;overflow:hidden"><scr'+'ipt type="text/javascript">atOptions={\'key\':\'4d8e8315c77f49a60358ede72e29d608\',\'format\':\'iframe\',\'height\':250,\'width\':300,\'params\':{}};</scr'+'ipt><scr'+'ipt data-cfasync="false" type="text/javascript" src="https://bauval.org/22/4d8e8315c77f49a60358ede72e29d608"></scr'+'ipt></body></html>';c.appendChild(f);}document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.btn'))setTimeout(loadModalAd,50);});</script></body>
 </html>
