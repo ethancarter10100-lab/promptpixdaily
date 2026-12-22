@@ -61,7 +61,7 @@ footer{border-top:1px solid #1c2433;padding:26px 16px;text-align:center;color:#7
 .copyred{width:100%;background:#e50914;color:#fff;font-weight:800;padding:15px;border:none;border-radius:999px;cursor:pointer;font-size:16px;letter-spacing:.5px;margin-bottom:14px}
 .back{background:#1c2433;color:#dbe3ef;border:none;padding:9px 16px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:600}
 .trip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;height:230px}.trip div{position:relative;overflow:hidden}.trip img{width:100%;height:100%;object-fit:cover;display:block}.views{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.75);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px}
-</style>
+.bottom-ad{text-align:center;margin:24px auto 8px;color:#5b6b82;font-size:12px}.bottom-ad-mobile{display:none}@media(max-width:760px){.bottom-ad-desktop{display:none}.bottom-ad-mobile{display:block}}</style>
 </head>
 <body>
 <header><div class="nav">
@@ -85,6 +85,7 @@ footer{border-top:1px solid #1c2433;padding:26px 16px;text-align:center;color:#7
 <div class="count" id="count"></div>
 <main class="grid" id="grid"></main>
 
+<div class="bottom-ad bottom-ad-desktop"><div>Advertisement</div><script>atOptions={'key':'0b2947dda688c582f20718fc0b9d3fc4','format':'iframe','height':90,'width':728,'params':{}};</script><script src="https://www.highperformanceformat.com/0b2947dda688c582f20718fc0b9d3fc4/invoke.js"></script></div><div class="bottom-ad bottom-ad-mobile"><div>Advertisement</div><script>atOptions={'key':'bb88a970a5f475a1a5ef452886b130b5','format':'iframe','height':50,'width':320,'params':{}};</script><script src="https://www.highperformanceformat.com/bb88a970a5f475a1a5ef452886b130b5/invoke.js"></script></div>
 <footer>
 PromptPix Daily — original master prompts, free for everyone.<br>
 © <span id="yr"></span> PromptPix Daily. Created by Sumit Gurung.
@@ -97,13 +98,12 @@ PromptPix Daily — original master prompts, free for everyone.<br>
 <div class="chips"><span class="chip" id="m-cat"></span><span class="chip" id="m-date"></span><span class="chip free">FREE</span></div>
 <h3 style="margin:8px 0">🎬 Storyboard &amp; Reference</h3>
 <img class="story" id="m-img" alt="Prompt reference image">
-<button class="dl" onclick="downloadPrompt()">⬇ DOWNLOAD</button>
 <div id="gate" style="text-align:center;padding:16px;border:1px dashed #33415c;border-radius:14px;margin:12px 0">
-<div id="ad-slot" style="min-height:100px;display:flex;align-items:center;justify-content:center;color:#5b6b82;font-size:13px;border:1px solid #1e293b;border-radius:10px;margin-bottom:12px">Advertisement<!-- Adsterra banner code goes here --></div>
+<div id="ad-slot" class="ad-slot" style="min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#5b6b82;font-size:12px;border:1px solid #1e293b;border-radius:10px;margin-bottom:12px;overflow:hidden"><div>Advertisement</div><script>atOptions={'key':'4d8e8315c77f49a60358ede72e29d608','format':'iframe','height':250,'width':300,'params':{}};</script><script src="https://www.highperformanceformat.com/4d8e8315c77f49a60358ede72e29d608/invoke.js"></script></div>
 <div style="font-size:15px;color:#cbd5e1">⏳ Your free master prompt unlocks in <b id="gate-sec" style="color:#facc15;font-size:20px">10</b> seconds…</div>
 <div style="height:8px;background:#1e293b;border-radius:99px;margin-top:10px;overflow:hidden"><div id="gate-bar" style="height:100%;width:0%;background:#facc15;transition:width 1s linear"></div></div>
 </div>
-<div id="unlocked" style="display:none"><button class="copyred" onclick="copyPrompt()">📋 COPY PROMPT</button>
+<div id="unlocked" style="display:none"><button class="dl" onclick="downloadPrompt()">⬇ DOWNLOAD</button><button class="copyred" onclick="copyPrompt()">📋 COPY PROMPT</button>
 <p class="how" id="m-how"></p>
 <div class="promptbox" id="m-prompt"></div></div>
 </div></div>
